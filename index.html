@@ -17,6 +17,7 @@
     --l0:#26332d; --l1:#0e4429; --l2:#006d32; --l3:#26a641; --l4:#39d353;
   }
   *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:clip}
   body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
   /* Hero */
@@ -40,9 +41,10 @@
   section{margin:36px 0}
   h2{font-size:22px;margin:0 0 4px}
   .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0;max-width:100%}
   /* Heatmap */
-  .heat-scroll{overflow-x:auto;padding-bottom:6px}
+  .hcard{min-width:0;overflow:hidden}
+  .heat-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
   .heat{display:inline-grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:4px}
   .cell{width:14px;height:14px;border-radius:3px;background:var(--l0)}
   .cell[data-l="1"]{background:var(--l1)} .cell[data-l="2"]{background:var(--l2)}
@@ -67,7 +69,7 @@
   .day.today{outline:2px solid var(--accent);outline-offset:0}
   .day.future{opacity:.35;cursor:not-allowed}
   .day.blank{visibility:hidden}
-  .master{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:14px;align-items:start}
+  .master{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:14px;align-items:start}
   .mcard{padding:10px 12px}
   .mcard .nav b{font-weight:600;font-size:13px;letter-spacing:.02em}
   .mcal{gap:2px}
@@ -75,13 +77,31 @@
   .mday{height:28px;border-radius:5px;border:1px solid transparent;background:var(--l0);color:var(--text);font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
   .mday small{font-size:7px;opacity:.8}
   @media(max-width:760px){
-    .wrap{padding:0 12px}
-    .hero{padding:44px 0 30px}
-    .master{grid-template-columns:1fr}
-    .mcard{max-width:290px;width:100%;margin:0 auto}
-    .mday{height:26px}
-    .day{height:28px}
-    .habit{max-width:340px;width:100%;margin:0 auto}
+    .wrap{padding:0 14px}
+    .hero{padding:34px 0 24px}
+    h1{font-size:32px;margin:10px 0 10px}
+    .hero p{font-size:15px;margin-bottom:18px}
+    form.add{flex-direction:column;align-items:stretch;gap:8px;max-width:100%}
+    form.add input[type=text]{flex:0 0 auto;width:100%;padding:12px 14px}
+    form.add .btn{width:100%;padding:12px 18px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+    .stat{min-width:0;padding:10px 6px}
+    .stat b{font-size:22px;line-height:1.15}
+    .stat small{display:block;font-size:11px;line-height:1.2;margin-top:2px}
+    .quote{font-size:13px;margin-top:16px}
+    .sync-bar{gap:6px;margin-top:14px}
+    .btn-sm{padding:6px 10px;font-size:11px}
+    section{margin:24px 0}
+    h2{font-size:20px}
+    .sub{font-size:13px;margin-bottom:12px}
+    .master{grid-template-columns:minmax(0,1fr);gap:12px}
+    .mcard{width:100%;max-width:none;margin:0;padding:12px}
+    .hcard{width:100%;padding:12px}
+    .mday{height:32px;font-size:11px}
+    .mday small{font-size:8px}
+    .habits{grid-template-columns:minmax(0,1fr)}
+    .habit{width:100%;max-width:none;margin:0;padding:12px}
+    .day{height:34px;font-size:12px}
   }
   .storage{font-size:12px;color:var(--muted);margin-top:14px}
   /* Sync bar */
@@ -893,6 +913,8 @@
       c.title = k+': '+n+' of '+total+' habits';
       el.appendChild(c);
     }
+    var sc = el.parentElement;
+    if(sc && sc.classList.contains('heat-scroll')) sc.scrollLeft = sc.scrollWidth;
   }
 
   var mv = {y:today().getFullYear(), m:today().getMonth()};
