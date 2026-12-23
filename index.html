@@ -80,6 +80,8 @@
   .habit header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
   .habit h3{margin:0;font-size:15px;word-break:break-word}
   .habit .meta{font-size:11px;color:var(--muted)}
+  .habit .started{font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .habit .started b{color:var(--accent);font-weight:700}
   .del{background:none;border:0;color:var(--muted);font-size:18px;padding:0 4px;line-height:1}
   .del:hover{color:#ff6b6b}
   .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px}
@@ -1065,6 +1067,32 @@
     return s;
   }
 
+  function startedInfo(h){
+    var t = today();
+    var startDate = null;
+    if(h.createdAt && isFinite(h.createdAt) && h.createdAt > 0){
+      var cd = new Date(h.createdAt);
+      startDate = new Date(cd.getFullYear(), cd.getMonth(), cd.getDate());
+    }
+    var doneKeys = h.done ? Object.keys(h.done).sort() : [];
+    if(doneKeys.length){
+      var p = doneKeys[0].split('-');
+      if(p.length === 3){
+        var fd = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        if(!isNaN(fd.getTime()) && (!startDate || fd < startDate)) startDate = fd;
+      }
+    }
+    if(!startDate) startDate = t;
+    var diff = Math.round(
+      (Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) -
+       Date.UTC(startDate.getFullYear(), startDate.getMonth(), startDate.getDate())) / 86400000
+    );
+    var days = Math.max(0, diff);
+    var dateLabel = SHORT_MONTHS[startDate.getMonth()]+' '+startDate.getDate();
+    if(startDate.getFullYear() !== t.getFullYear()) dateLabel += ', '+startDate.getFullYear();
+    return { days: days, dateLabel: dateLabel, fullDate: startDate };
+  }
+
   function renderHabits(){
     var box = document.getElementById('habits'); box.innerHTML='';
     if(!state.habits.length){
@@ -1076,12 +1104,18 @@
       var vm = viewMonth[h.id] || (viewMonth[h.id]={y:t.getFullYear(),m:t.getMonth()});
       var card = document.createElement('div'); card.className='card habit';
       var count = Object.keys(h.done).length;
+      var sInfo = startedInfo(h);
       var head = document.createElement('header');
       var left = document.createElement('div');
       var title = document.createElement('h3'); title.textContent = h.name;
       var meta = document.createElement('div'); meta.className='meta';
       meta.textContent = count+' check-in'+(count===1?'':'s')+' · '+streakOf(h)+' day streak';
-      left.appendChild(title); left.appendChild(meta);
+      var started = document.createElement('div'); started.className='started';
+      started.appendChild(document.createTextNode('Days since started: '));
+      var startedNum = document.createElement('b'); startedNum.textContent = String(sInfo.days);
+      started.appendChild(startedNum);
+      started.appendChild(document.createTextNode(' · since '+sInfo.dateLabel));
+      left.appendChild(title); left.appendChild(meta); left.appendChild(started);
       var del = document.createElement('button'); del.className='del'; del.textContent='\u00d7'; del.title='Delete habit';
       del.onclick=function(){removeHabit(h.id)};
       head.appendChild(left); head.appendChild(del); card.appendChild(head);
