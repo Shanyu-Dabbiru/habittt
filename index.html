@@ -43,42 +43,66 @@
   .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
   .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0;max-width:100%}
   /* Heatmap */
-  .hcard{min-width:0;overflow:hidden}
-  .heat-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-  .heat{display:inline-grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:4px}
-  .cell{width:14px;height:14px;border-radius:3px;background:var(--l0)}
+  .hcard{min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+  .hhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .hcard .hlabel{font-size:14px;font-weight:600;color:var(--text);margin:0;line-height:1.25}
+  .hsub{font-size:12px;color:var(--muted);margin-top:2px;min-height:18px;font-variant-numeric:tabular-nums}
+  .seg{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:2px;flex:0 0 auto}
+  .seg button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;line-height:1.2}
+  .seg button.active{background:var(--panel2);color:var(--text)}
+  .heat-wrap{width:100%;min-width:0;--cols:26;--hgap:4px}
+  .heat-wrap[data-range="26"]{--cols:26}
+  .heat-wrap[data-range="13"]{--cols:13}
+  @media(min-width:761px){
+    .heat-wrap[data-range="13"]{max-width:440px;margin:0 auto}
+  }
+  .heat-months{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--hgap);margin-left:20px;margin-bottom:5px;font-size:10px;color:var(--muted);line-height:1.1;height:12px}
+  .heat-months span{white-space:nowrap;overflow:visible}
+  .heat-body{display:grid;grid-template-columns:16px minmax(0,1fr);gap:4px;align-items:stretch}
+  .heat-dows{display:grid;grid-template-rows:repeat(7,1fr);gap:var(--hgap);font-size:9px;color:var(--muted);text-align:right;align-items:center;line-height:1;user-select:none}
+  .heat{display:grid;grid-auto-flow:column;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:var(--hgap);width:100%;min-width:0}
+  .cell{width:100%;aspect-ratio:1;border-radius:4px;background:var(--l0);border:0;padding:0;display:block;cursor:pointer;transition:filter .12s ease}
+  .cell:hover{filter:brightness(1.2)}
   .cell[data-l="1"]{background:var(--l1)} .cell[data-l="2"]{background:var(--l2)}
   .cell[data-l="3"]{background:var(--l3)} .cell[data-l="4"]{background:var(--l4)}
-  .cell.empty{background:transparent}
-  .legend{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-top:12px;justify-content:flex-end}
+  .cell.is-today{box-shadow:inset 0 0 0 1.5px var(--text)}
+  .cell.selected{outline:2px solid var(--text);outline-offset:1px;z-index:1;position:relative}
+  .cell.empty{background:transparent;cursor:default;pointer-events:none}
+  .hfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .hstat{font-variant-numeric:tabular-nums}
+  .legend{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+  .lcell{width:10px;height:10px;border-radius:2px;background:var(--l0);display:inline-block;flex:0 0 auto}
+  .lcell[data-l="1"]{background:var(--l1)} .lcell[data-l="2"]{background:var(--l2)}
+  .lcell[data-l="3"]{background:var(--l3)} .lcell[data-l="4"]{background:var(--l4)}
   /* Habit grid */
-  .habits{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-  .habit{padding:12px 14px}
-  .habit header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+  .habits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .habit{padding:14px}
+  .habit header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
   .habit h3{margin:0;font-size:15px;word-break:break-word}
   .habit .meta{font-size:11px;color:var(--muted)}
-  .del{background:none;border:0;color:var(--muted);font-size:18px;padding:0 4px}
+  .del{background:none;border:0;color:var(--muted);font-size:18px;padding:0 4px;line-height:1}
   .del:hover{color:#ff6b6b}
-  .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px}
-  .nav button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:7px;width:28px;height:26px}
+  .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px}
+  .nav button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:7px;width:28px;height:26px;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
+  .nav button:hover{border-color:var(--accent)}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
   .dow{font-size:10px;color:var(--muted);text-align:center}
-  .day{height:30px;padding:0;border-radius:6px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);font-size:11px;display:flex;align-items:center;justify-content:center}
+  .day{height:32px;padding:0;border-radius:6px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);font-size:11px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
   .day:hover{border-color:var(--accent)}
   .day.done{background:var(--l3);border-color:var(--l4);color:#032210;font-weight:700}
   .day.today{outline:2px solid var(--accent);outline-offset:0}
+  .day.done.today{outline:2px solid var(--text);outline-offset:0}
   .day.future{opacity:.35;cursor:not-allowed}
   .day.blank{visibility:hidden}
-  .master{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:14px;align-items:start}
-  .mcard{padding:10px 12px}
+  .master{display:grid;grid-template-columns:minmax(250px,285px) minmax(0,1fr);gap:14px;align-items:stretch}
+  .mcard{padding:14px;display:flex;flex-direction:column}
   .mcard .nav b{font-weight:600;font-size:13px;letter-spacing:.02em}
-  .mcal{gap:2px}
-  .hcard .hlabel{font-size:13px;color:var(--muted);margin-bottom:10px}
-  .mday{height:28px;border-radius:5px;border:1px solid transparent;background:var(--l0);color:var(--text);font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
-  .mday small{font-size:7px;opacity:.8}
+  .mcal{gap:3px;flex:1;align-content:center}
+  .mday{height:34px;border-radius:6px;border:1px solid transparent;background:var(--l0);color:var(--text);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-variant-numeric:tabular-nums}
+  .mday small{font-size:8px;opacity:.85}
   @media(max-width:760px){
     .wrap{padding:0 14px}
-    .hero{padding:34px 0 24px}
+    .hero{padding:32px 0 22px}
     h1{font-size:32px;margin:10px 0 10px}
     .hero p{font-size:15px;margin-bottom:18px}
     form.add{flex-direction:column;align-items:stretch;gap:8px;max-width:100%}
@@ -95,13 +119,18 @@
     h2{font-size:20px}
     .sub{font-size:13px;margin-bottom:12px}
     .master{grid-template-columns:minmax(0,1fr);gap:12px}
-    .mcard{width:100%;max-width:none;margin:0;padding:12px}
-    .hcard{width:100%;padding:12px}
-    .mday{height:32px;font-size:11px}
+    .mcard{width:100%;max-width:none;margin:0;padding:14px}
+    .hcard{width:100%;padding:14px;gap:10px}
+    .heat-wrap[data-range="26"]{--hgap:2px}
+    .heat-wrap[data-range="26"] .cell{border-radius:2px}
+    .heat-wrap[data-range="13"]{--hgap:4px}
+    .heat-wrap[data-range="13"] .cell{border-radius:4px}
+    .mday{height:34px;font-size:11px}
     .mday small{font-size:8px}
-    .habits{grid-template-columns:minmax(0,1fr)}
-    .habit{width:100%;max-width:none;margin:0;padding:12px}
+    .habits{grid-template-columns:minmax(0,1fr);gap:12px}
+    .habit{width:100%;max-width:none;margin:0;padding:14px}
     .day{height:34px;font-size:12px}
+    .field input[type=text],.field input[type=password]{font-size:16px}
   }
   .storage{font-size:12px;color:var(--muted);margin-top:14px}
   /* Sync bar */
@@ -123,7 +152,7 @@
   /* Modal */
   .modal-backdrop{position:fixed;inset:0;background:rgba(4,8,6,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
   .modal-backdrop[hidden]{display:none}
-  .modal{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-height:90vh;overflow-y:auto}
+  .modal{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-height:90dvh;overflow-y:auto}
   .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
   .modal-head h3{margin:0;font-size:19px}
   .modal p{font-size:13px;color:var(--muted);margin:0 0 12px}
@@ -149,6 +178,7 @@
   .mday[data-l="1"]{background:var(--l1)} .mday[data-l="2"]{background:var(--l2)}
   .mday[data-l="3"]{background:var(--l3);color:#032210} .mday[data-l="4"]{background:var(--l4);color:#032210}
   .mday.today{outline:2px solid var(--accent);outline-offset:0}
+  .mday[data-l="3"].today,.mday[data-l="4"].today{outline:2px solid var(--text);outline-offset:0}
   .mday.blank{visibility:hidden}
   .mday.future{opacity:.35}
   .empty-state{text-align:center;color:var(--muted);padding:34px 10px}
@@ -197,11 +227,31 @@
       <div class="cal mcal" id="masterCal"></div>
     </div>
     <div class="card hcard">
-      <div class="hlabel">Last 26 weeks</div>
-      <div class="heat-scroll"><div class="heat" id="heat"></div></div>
-      <div class="legend">Less
-        <span class="cell" data-l="0"></span><span class="cell" data-l="1"></span><span class="cell" data-l="2"></span><span class="cell" data-l="3"></span><span class="cell" data-l="4"></span>
-      More</div>
+      <div class="hhead">
+        <div>
+          <div class="hlabel" id="hLabel">Last 26 weeks</div>
+          <div class="hsub" id="hSummary">Tap or hover a day for details</div>
+        </div>
+        <div class="seg" role="group" aria-label="Activity range">
+          <button type="button" id="range13">13w</button>
+          <button type="button" id="range26">26w</button>
+        </div>
+      </div>
+      <div class="heat-wrap" id="heatWrap" data-range="26">
+        <div class="heat-months" id="heatMonths" aria-hidden="true"></div>
+        <div class="heat-body">
+          <div class="heat-dows" aria-hidden="true">
+            <span></span><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span>
+          </div>
+          <div class="heat" id="heat"></div>
+        </div>
+      </div>
+      <div class="hfoot">
+        <span class="hstat" id="hPeriodTotal">0 check-ins</span>
+        <div class="legend">Less
+          <span class="lcell" data-l="0"></span><span class="lcell" data-l="1"></span><span class="lcell" data-l="2"></span><span class="lcell" data-l="3"></span><span class="lcell" data-l="4"></span>
+        More</div>
+      </div>
     </div>
     </div>
   </section>
@@ -896,25 +946,95 @@
     }
   }
 
+  var heatRange = window.innerWidth <= 640 ? 13 : 26;
+  var heatRangeLocked = false;
+  var selectedHeatKey = '';
+  var SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var SHORT_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function fmtHeatSummary(d, n, total){
+    var pct = total > 0 ? Math.round((n / total) * 100) : 0;
+    var label = SHORT_DAYS[d.getDay()]+', '+SHORT_MONTHS[d.getMonth()]+' '+d.getDate();
+    if(total === 0) return label+' · No habits yet';
+    return label+' · '+n+'/'+total+' habit'+(total===1?'':'s')+' ('+pct+'%)';
+  }
+
   function renderHeat(){
-    var el = document.getElementById('heat'); el.innerHTML='';
+    var wrap = document.getElementById('heatWrap');
+    var el = document.getElementById('heat');
+    var monthsEl = document.getElementById('heatMonths');
+    var hLabel = document.getElementById('hLabel');
+    var hSummary = document.getElementById('hSummary');
+    var hTotal = document.getElementById('hPeriodTotal');
+    var b13 = document.getElementById('range13');
+    var b26 = document.getElementById('range26');
+    el.innerHTML = '';
+    monthsEl.innerHTML = '';
+    wrap.setAttribute('data-range', String(heatRange));
+    if(hLabel) hLabel.textContent = 'Last '+heatRange+' weeks';
+    if(b13) b13.className = heatRange === 13 ? 'active' : '';
+    if(b26) b26.className = heatRange === 26 ? 'active' : '';
+
     var t = today(), total = state.habits.length;
-    var start = new Date(t); start.setDate(start.getDate() - (26*7 - 1) - t.getDay() + 0);
-    // align to Sunday start
-    start.setDate(start.getDate() - start.getDay());
-    for(var d=new Date(start); d<=t || d.getDay()!==0; d.setDate(d.getDate()+1)){
-      var c = document.createElement('div'); c.className='cell';
-      if(d>t){ c.className+=' empty'; el.appendChild(c); if(d.getDay()===6) break; continue; }
-      var k=key(d), n=0;
-      state.habits.forEach(function(h){ if(h.done[k]) n++; });
-      var l = 0;
-      l = level(n,total);
-      c.setAttribute('data-l',l);
-      c.title = k+': '+n+' of '+total+' habits';
-      el.appendChild(c);
+    var start = new Date(t.getFullYear(), t.getMonth(), t.getDate() - t.getDay() - (heatRange - 1) * 7);
+    var lastMonth = -1, lastLabelCol = -10, periodChecks = 0;
+    var defaultSummary = 'Tap or hover a day for details';
+
+    for(var w = 0; w < heatRange; w++){
+      var firstOfMonth = null;
+      var wStart = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7);
+      for(var md = 0; md < 7; md++){
+        var check = new Date(wStart.getFullYear(), wStart.getMonth(), wStart.getDate() + md);
+        if(check <= t && check.getDate() === 1){ firstOfMonth = check; break; }
+      }
+      var ms = document.createElement('span');
+      var mObj = firstOfMonth || (w === 0 ? wStart : null);
+      if(mObj && mObj.getMonth() !== lastMonth && (w - lastLabelCol) >= 2){
+        ms.textContent = SHORT_MONTHS[mObj.getMonth()];
+        lastMonth = mObj.getMonth();
+        lastLabelCol = w;
+      }
+      monthsEl.appendChild(ms);
+
+      for(var dow = 0; dow < 7; dow++){
+        var d = new Date(wStart.getFullYear(), wStart.getMonth(), wStart.getDate() + dow);
+        var c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'cell';
+        if(d > t){
+          c.className += ' empty';
+          c.tabIndex = -1;
+          c.setAttribute('aria-hidden', 'true');
+          el.appendChild(c);
+          continue;
+        }
+        var k = key(d), n = 0;
+        state.habits.forEach(function(h){ if(h.done[k]) n++; });
+        periodChecks += n;
+        c.setAttribute('data-l', level(n, total));
+        var msg = fmtHeatSummary(d, n, total);
+        c.title = msg;
+        c.setAttribute('aria-label', msg);
+        if(d.getTime() === t.getTime()){
+          c.className += ' is-today';
+          defaultSummary = msg;
+        }
+        if(selectedHeatKey === k){
+          c.className += ' selected';
+          defaultSummary = msg;
+        }
+        (function(dateKey, text, btn){
+          btn.addEventListener('mouseenter', function(){ if(hSummary) hSummary.textContent = text; });
+          btn.addEventListener('click', function(){
+            selectedHeatKey = (selectedHeatKey === dateKey) ? '' : dateKey;
+            renderHeat();
+          });
+        })(k, msg, c);
+        el.appendChild(c);
+      }
     }
-    var sc = el.parentElement;
-    if(sc && sc.classList.contains('heat-scroll')) sc.scrollLeft = sc.scrollWidth;
+    if(hSummary) hSummary.textContent = defaultSummary;
+    if(hTotal) hTotal.textContent = periodChecks+' check-in'+(periodChecks===1?'':'s')+' in '+heatRange+'w';
   }
 
   var mv = {y:today().getFullYear(), m:today().getMonth()};
@@ -1009,6 +1129,27 @@
   function render(){ renderStats(); renderMaster(); renderHeat(); renderHabits(); }
   document.getElementById('mPrev').onclick=function(){mv.m--; if(mv.m<0){mv.m=11;mv.y--} renderMaster()};
   document.getElementById('mNext').onclick=function(){mv.m++; if(mv.m>11){mv.m=0;mv.y++} renderMaster()};
+
+  document.getElementById('range13').addEventListener('click', function(){
+    heatRange = 13; heatRangeLocked = true; renderHeat();
+  });
+  document.getElementById('range26').addEventListener('click', function(){
+    heatRange = 26; heatRangeLocked = true; renderHeat();
+  });
+  document.getElementById('heat').addEventListener('mouseleave', function(){
+    var hSummary = document.getElementById('hSummary');
+    if(!hSummary) return;
+    var focusKey = selectedHeatKey || key(today());
+    var parts = focusKey.split('-');
+    var fd = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var n = 0; state.habits.forEach(function(h){ if(h.done[focusKey]) n++; });
+    hSummary.textContent = fmtHeatSummary(fd, n, state.habits.length);
+  });
+  window.addEventListener('resize', function(){
+    if(heatRangeLocked) return;
+    var next = window.innerWidth <= 640 ? 13 : 26;
+    if(next !== heatRange){ heatRange = next; renderHeat(); }
+  });
 
   document.getElementById('addForm').addEventListener('submit',function(e){
     e.preventDefault();
