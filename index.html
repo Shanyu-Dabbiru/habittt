@@ -50,30 +50,39 @@
   .cell.empty{background:transparent}
   .legend{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-top:12px;justify-content:flex-end}
   /* Habit grid */
-  .habits{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-  .habit header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
-  .habit h3{margin:0;font-size:17px;word-break:break-word}
-  .habit .meta{font-size:12px;color:var(--muted)}
+  .habits{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .habit{padding:12px 14px}
+  .habit header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+  .habit h3{margin:0;font-size:15px;word-break:break-word}
+  .habit .meta{font-size:11px;color:var(--muted)}
   .del{background:none;border:0;color:var(--muted);font-size:18px;padding:0 4px}
   .del:hover{color:#ff6b6b}
-  .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}
-  .nav button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:8px;width:30px;height:28px}
-  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-  .dow{font-size:11px;color:var(--muted);text-align:center}
-  .day{aspect-ratio:1;border-radius:7px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);font-size:12px}
+  .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px}
+  .nav button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:7px;width:28px;height:26px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .dow{font-size:10px;color:var(--muted);text-align:center}
+  .day{height:30px;padding:0;border-radius:6px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);font-size:11px;display:flex;align-items:center;justify-content:center}
   .day:hover{border-color:var(--accent)}
   .day.done{background:var(--l3);border-color:var(--l4);color:#032210;font-weight:700}
-  .day.today{outline:2px solid var(--accent);outline-offset:1px}
+  .day.today{outline:2px solid var(--accent);outline-offset:0}
   .day.future{opacity:.35;cursor:not-allowed}
   .day.blank{visibility:hidden}
-  .master{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:16px;align-items:start}
-  @media(max-width:760px){.master{grid-template-columns:1fr}}
-  .mcard{padding:14px 16px}
-  .mcard .nav b{font-weight:600;font-size:14px;letter-spacing:.02em}
-  .mcal{gap:3px}
+  .master{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:14px;align-items:start}
+  .mcard{padding:10px 12px}
+  .mcard .nav b{font-weight:600;font-size:13px;letter-spacing:.02em}
+  .mcal{gap:2px}
   .hcard .hlabel{font-size:13px;color:var(--muted);margin-bottom:10px}
-  .mday{aspect-ratio:1;border-radius:6px;border:1px solid transparent;background:var(--l0);color:var(--text);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-  .mday small{font-size:8px;opacity:.8}
+  .mday{height:28px;border-radius:5px;border:1px solid transparent;background:var(--l0);color:var(--text);font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+  .mday small{font-size:7px;opacity:.8}
+  @media(max-width:760px){
+    .wrap{padding:0 12px}
+    .hero{padding:44px 0 30px}
+    .master{grid-template-columns:1fr}
+    .mcard{max-width:290px;width:100%;margin:0 auto}
+    .mday{height:26px}
+    .day{height:28px}
+    .habit{max-width:340px;width:100%;margin:0 auto}
+  }
   .storage{font-size:12px;color:var(--muted);margin-top:14px}
   /* Sync bar */
   .sync-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
@@ -119,7 +128,7 @@
   .toast[hidden]{display:none}
   .mday[data-l="1"]{background:var(--l1)} .mday[data-l="2"]{background:var(--l2)}
   .mday[data-l="3"]{background:var(--l3);color:#032210} .mday[data-l="4"]{background:var(--l4);color:#032210}
-  .mday.today{outline:2px solid var(--accent);outline-offset:1px}
+  .mday.today{outline:2px solid var(--accent);outline-offset:0}
   .mday.blank{visibility:hidden}
   .mday.future{opacity:.35}
   .empty-state{text-align:center;color:var(--muted);padding:34px 10px}
