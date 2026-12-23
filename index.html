@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1412">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Life Exp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1412'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%230e4429'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%2326a641'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23006d32'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%233ddc84'/%3E%3C/svg%3E">
 <title>Life Experimenter</title>
 <style>
   :root{
@@ -69,6 +75,48 @@
   .mday{aspect-ratio:1;border-radius:6px;border:1px solid transparent;background:var(--l0);color:var(--text);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
   .mday small{font-size:8px;opacity:.8}
   .storage{font-size:12px;color:var(--muted);margin-top:14px}
+  /* Sync bar */
+  .sync-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .sync-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--border);font-size:12px;color:var(--muted)}
+  .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+  .sync-pill[data-state="synced"] .sync-dot{background:var(--accent)}
+  .sync-pill[data-state="synced"]{color:var(--text)}
+  .sync-pill[data-state="syncing"] .sync-dot{background:#f5c542;animation:pulse 1s ease-in-out infinite}
+  .sync-pill[data-state="error"] .sync-dot{background:#ff6b6b}
+  .sync-pill[data-state="error"]{color:#ffb4b4;border-color:#5a2d2d}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .btn-sm{padding:6px 12px;min-height:32px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:12px;font-weight:600}
+  .btn-sm:hover{border-color:var(--accent)}
+  .btn-sm:disabled{opacity:.5;cursor:not-allowed}
+  .btn-sm.primary{background:var(--accent);border-color:var(--accent);color:#06210f}
+  .btn-sm.danger{color:#ff8a8a;border-color:#4d2a2a}
+  .btn-sm.danger:hover{border-color:#ff6b6b;background:#2a1919}
+  /* Modal */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(4,8,6,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal-backdrop[hidden]{display:none}
+  .modal{width:100%;max-width:480px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-height:90vh;overflow-y:auto}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .modal-head h3{margin:0;font-size:19px}
+  .modal p{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .modal a{color:var(--accent)}
+  .steps{margin:0 0 16px;padding-left:18px;font-size:13px;color:var(--muted)}
+  .steps li{margin:4px 0}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px}
+  .field-row{display:flex;gap:8px}
+  .field input[type=text],.field input[type=password]{width:100%;flex:1;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px}
+  .field input:focus{outline:2px solid var(--accent);border-color:transparent}
+  .field .hint{font-size:11px;color:var(--muted);margin-top:4px}
+  .modal-info{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12px;margin-bottom:14px}
+  .modal-info div{margin:4px 0;word-break:break-all}
+  .modal-msg{font-size:12px;padding:9px 11px;border-radius:9px;margin-bottom:12px;background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+  .modal-msg[hidden]{display:none}
+  .modal-msg.err{background:#2c1818;border-color:#633131;color:#ffb4b4}
+  .modal-msg.ok{background:#122c1f;border-color:#266341;color:#9ff0c1}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+  .modal-actions .spacer{flex:1}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:60;max-width:calc(100vw - 32px);text-align:center}
+  .toast[hidden]{display:none}
   .mday[data-l="1"]{background:var(--l1)} .mday[data-l="2"]{background:var(--l2)}
   .mday[data-l="3"]{background:var(--l3);color:#032210} .mday[data-l="4"]{background:var(--l4);color:#032210}
   .mday.today{outline:2px solid var(--accent);outline-offset:1px}
@@ -95,6 +143,17 @@
       <div class="stat"><b id="sStreak">0</b><small>Day streak (any habit)</small></div>
     </div>
     <div class="quote" id="quote"></div>
+    <div class="sync-bar">
+      <span class="sync-pill" id="syncPill" data-state="local" title="Data storage status">
+        <span class="sync-dot"></span>
+        <span id="syncText">Saved on this device</span>
+      </span>
+      <button class="btn-sm" id="btnSyncNow" type="button" hidden>Sync now</button>
+      <button class="btn-sm" id="btnSyncOpen" type="button">Cloud sync</button>
+      <button class="btn-sm" id="btnExport" type="button">Export JSON</button>
+      <button class="btn-sm" id="btnImport" type="button">Import JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
     <div class="storage" id="storage"></div>
   </div>
 </div>
@@ -127,29 +186,645 @@
 
 <footer>Run the experiment. Review the data. Keep what works.</footer>
 
+<div class="modal-backdrop" id="syncModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-head">
+      <h3 id="syncModalTitle">Cloud Sync (Private GitHub Gist)</h3>
+      <button class="del" id="btnSyncClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <p>Sync your habit history across your laptop and iPhone using a private JSON file in your own GitHub account. Your token stays only in this browser.</p>
+
+    <div class="modal-msg" id="syncMsg" hidden></div>
+
+    <div class="modal-info" id="syncConnectedInfo" hidden>
+      <div><strong>Status:</strong> <span id="connStatus">Connected</span></div>
+      <div><strong>Private Gist:</strong> <a id="connGistLink" href="#" target="_blank" rel="noopener noreferrer">Open on GitHub</a></div>
+      <div><strong>Last synced:</strong> <span id="connLastSync">Never</span></div>
+      <div style="color:var(--muted);margin-top:6px">Tip: GitHub keeps a revision history of your JSON file, so you can always inspect or restore older versions.</div>
+    </div>
+
+    <ol class="steps" id="syncSetupSteps">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-grained Tokens</a>.</li>
+      <li>Under <strong>User permissions</strong>, set <strong>Gists</strong> to <strong>Read and write</strong>, then generate the token.</li>
+      <li>Paste the token below once on each device. Leave <strong>Gist ID</strong> blank to auto-find or create your private Gist.</li>
+    </ol>
+
+    <form id="syncForm">
+      <div class="field">
+        <label for="syncToken">GitHub Personal Access Token</label>
+        <div class="field-row">
+          <input type="password" id="syncToken" placeholder="github_pat_... or ghp_..." autocomplete="off" spellcheck="false">
+          <button class="btn-sm" id="btnToggleToken" type="button">Show</button>
+        </div>
+        <div class="hint">Stored only in this browser's localStorage. Never included in exports or uploaded.</div>
+      </div>
+      <div class="field">
+        <label for="syncGistId">Gist ID or URL <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+        <input type="text" id="syncGistId" placeholder="Leave blank to auto-find or create" autocomplete="off" spellcheck="false">
+        <div class="hint">File stored in the Gist: <code>life-experimenter-data.json</code></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-sm danger" id="btnDisconnect" type="button" hidden>Disconnect</button>
+        <span class="spacer"></span>
+        <button class="btn-sm" id="btnSyncCancel" type="button">Close</button>
+        <button class="btn-sm primary" id="btnConnect" type="submit">Connect &amp; Sync</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
 <script>
 (function(){
-  var KEY = 'life_experimenter_v1';
+  var DATA_KEY = 'life_experimenter_v1';
+  var SYNC_KEY = 'life_experimenter_sync_v1';
+  var GIST_FILE = 'life-experimenter-data.json';
+  var API_BASE = 'https://api.github.com';
+
   var mem = null;
   var persistent = true;
-  function load(){
-    try {
-      var r = localStorage.getItem(KEY);
-      if (r) { var p = JSON.parse(r); if (p && Array.isArray(p.habits)) return p; }
-    } catch(e){ persistent = false; }
-    return mem || {habits:[]};
+
+  function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+
+  function normalizeState(raw){
+    var out = { version: 1, habits: [], deletedHabits: {} };
+    if(!raw || !Array.isArray(raw.habits)) return out;
+    if(raw.deletedHabits && typeof raw.deletedHabits === 'object'){
+      Object.keys(raw.deletedHabits).forEach(function(id){
+        var ts = Number(raw.deletedHabits[id]);
+        if(isFinite(ts) && ts > 0) out.deletedHabits[id] = ts;
+      });
+    }
+    var seen = {};
+    raw.habits.forEach(function(h){
+      if(!h || typeof h.id !== 'string' || typeof h.name !== 'string') return;
+      if(seen[h.id]) return;
+      seen[h.id] = 1;
+      var done = {};
+      if(h.done && typeof h.done === 'object'){
+        Object.keys(h.done).forEach(function(k){ if(h.done[k]) done[k] = 1; });
+      }
+      var updatedAt = {};
+      if(h.updatedAt && typeof h.updatedAt === 'object'){
+        Object.keys(h.updatedAt).forEach(function(k){
+          var ts = Number(h.updatedAt[k]);
+          if(isFinite(ts) && ts > 0) updatedAt[k] = ts;
+        });
+      }
+      var nh = {
+        id: h.id,
+        name: h.name,
+        done: done
+      };
+      if(Object.keys(updatedAt).length) nh.updatedAt = updatedAt;
+      var createdAt = Number(h.createdAt);
+      if(isFinite(createdAt) && createdAt > 0) nh.createdAt = createdAt;
+      var nameUpdatedAt = Number(h.nameUpdatedAt);
+      if(isFinite(nameUpdatedAt) && nameUpdatedAt > 0) nh.nameUpdatedAt = nameUpdatedAt;
+      out.habits.push(nh);
+    });
+    return out;
   }
-  function save(){
+
+  function habitLastMod(h){
+    var m = Math.max(h.createdAt || 0, h.nameUpdatedAt || 0);
+    if(h.updatedAt){
+      Object.keys(h.updatedAt).forEach(function(k){
+        if(h.updatedAt[k] > m) m = h.updatedAt[k];
+      });
+    }
+    return m;
+  }
+
+  function mergeStates(aRaw, bRaw){
+    var a = normalizeState(aRaw);
+    var b = normalizeState(bRaw);
+    var deletedHabits = {};
+    Object.keys(a.deletedHabits).forEach(function(id){
+      deletedHabits[id] = Math.max(deletedHabits[id] || 0, a.deletedHabits[id]);
+    });
+    Object.keys(b.deletedHabits).forEach(function(id){
+      deletedHabits[id] = Math.max(deletedHabits[id] || 0, b.deletedHabits[id]);
+    });
+
+    var mapA = {}, mapB = {}, order = [], seen = {};
+    a.habits.forEach(function(h){ mapA[h.id] = h; if(!seen[h.id]){ seen[h.id]=1; order.push(h.id); } });
+    b.habits.forEach(function(h){ mapB[h.id] = h; if(!seen[h.id]){ seen[h.id]=1; order.push(h.id); } });
+
+    var habits = [];
+    order.forEach(function(id){
+      var ha = mapA[id], hb = mapB[id];
+      var delTs = deletedHabits[id];
+      if(ha && !hb){
+        if(delTs !== undefined && delTs >= habitLastMod(ha)) return;
+        habits.push(clone(ha));
+        return;
+      }
+      if(hb && !ha){
+        if(delTs !== undefined && delTs >= habitLastMod(hb)) return;
+        habits.push(clone(hb));
+        return;
+      }
+      var maxMod = Math.max(habitLastMod(ha), habitLastMod(hb));
+      if(delTs !== undefined && delTs >= maxMod) return;
+
+      var nameTsA = ha.nameUpdatedAt || ha.createdAt || 0;
+      var nameTsB = hb.nameUpdatedAt || hb.createdAt || 0;
+      var name = nameTsB > nameTsA ? hb.name : ha.name;
+      var nameUpdatedAt = Math.max(ha.nameUpdatedAt || 0, hb.nameUpdatedAt || 0);
+      var createdAt = Math.min(ha.createdAt || Infinity, hb.createdAt || Infinity);
+      if(!isFinite(createdAt)) createdAt = 0;
+
+      var allKeys = {};
+      [ha.done, ha.updatedAt, hb.done, hb.updatedAt].forEach(function(obj){
+        if(obj) Object.keys(obj).forEach(function(k){ allKeys[k] = 1; });
+      });
+
+      var done = {}, updatedAt = {};
+      Object.keys(allKeys).forEach(function(k){
+        var tsA = (ha.updatedAt && ha.updatedAt[k]) || 0;
+        var tsB = (hb.updatedAt && hb.updatedAt[k]) || 0;
+        var valA = !!ha.done[k];
+        var valB = !!hb.done[k];
+        var val;
+        if(tsA > tsB) val = valA;
+        else if(tsB > tsA) val = valB;
+        else val = valA || valB;
+        var ts = Math.max(tsA, tsB);
+        if(val) done[k] = 1;
+        if(ts > 0) updatedAt[k] = ts;
+      });
+
+      var nh = { id: id, name: name, done: done };
+      if(Object.keys(updatedAt).length) nh.updatedAt = updatedAt;
+      if(createdAt > 0) nh.createdAt = createdAt;
+      if(nameUpdatedAt > 0) nh.nameUpdatedAt = nameUpdatedAt;
+      habits.push(nh);
+    });
+
+    return { version: 1, habits: habits, deletedHabits: deletedHabits };
+  }
+
+  function canonicalJson(st){
+    var n = normalizeState(st);
+    var habits = n.habits.slice().sort(function(x,y){ return x.id < y.id ? -1 : x.id > y.id ? 1 : 0; }).map(function(h){
+      var dKeys = Object.keys(h.done).sort();
+      var done = {}; dKeys.forEach(function(k){ done[k] = 1; });
+      var uKeys = h.updatedAt ? Object.keys(h.updatedAt).sort() : [];
+      var updatedAt = {}; uKeys.forEach(function(k){ updatedAt[k] = h.updatedAt[k]; });
+      var out = { id: h.id, name: h.name, done: done };
+      if(uKeys.length) out.updatedAt = updatedAt;
+      if(h.createdAt) out.createdAt = h.createdAt;
+      if(h.nameUpdatedAt) out.nameUpdatedAt = h.nameUpdatedAt;
+      return out;
+    });
+    var delKeys = Object.keys(n.deletedHabits).sort();
+    var del = {}; delKeys.forEach(function(k){ del[k] = n.deletedHabits[k]; });
+    return JSON.stringify({ version: 1, habits: habits, deletedHabits: del });
+  }
+
+  function loadData(){
+    try {
+      var r = localStorage.getItem(DATA_KEY);
+      if(r){
+        var p = JSON.parse(r);
+        if(p && Array.isArray(p.habits)) return normalizeState(p);
+      }
+    } catch(e){ persistent = false; }
+    return mem ? normalizeState(mem) : normalizeState(null);
+  }
+
+  function saveLocalOnly(){
     mem = state;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){ persistent = false; }
+    try { localStorage.setItem(DATA_KEY, JSON.stringify(state)); } catch(e){ persistent = false; }
     showStorage();
   }
+
+  function loadSyncCfg(){
+    try {
+      var r = localStorage.getItem(SYNC_KEY);
+      if(r){
+        var p = JSON.parse(r);
+        if(p && typeof p === 'object'){
+          return {
+            token: typeof p.token === 'string' ? p.token : '',
+            gistId: typeof p.gistId === 'string' ? p.gistId : '',
+            gistUrl: typeof p.gistUrl === 'string' ? p.gistUrl : '',
+            lastSync: typeof p.lastSync === 'number' ? p.lastSync : 0,
+            dirty: !!p.dirty
+          };
+        }
+      }
+    } catch(e){ persistent = false; }
+    return { token: '', gistId: '', gistUrl: '', lastSync: 0, dirty: false };
+  }
+
+  function saveSyncCfg(){
+    try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch(e){ persistent = false; }
+  }
+
+  function isSyncConfigured(){ return !!(syncCfg.token && syncCfg.gistId); }
+
+  function extractGistId(input){
+    var s = (input || '').trim();
+    if(!s) return '';
+    var m = s.match(/gist\.github\.com\/(?:[^\/]+\/)?([a-fA-F0-9]+)/);
+    if(m) return m[1];
+    m = s.match(/^[a-fA-F0-9]{10,}$/);
+    return m ? s : s;
+  }
+
+  var state = loadData();
+  var syncCfg = loadSyncCfg();
+  var viewMonth = {}; // habit id -> {y,m}
+  var syncTimer = null;
+  var syncInFlight = null;
+  var syncAgain = false;
+  var lastAutoPull = 0;
+
+  var toastTimer = null;
+  function showToast(msg){
+    var el = document.getElementById('toast');
+    if(!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.hidden = true; }, 3200);
+  }
+
+  function fmtTime(ts){
+    if(!ts) return 'Never';
+    var d = new Date(ts);
+    return pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+
+  function fmtDateTime(ts){
+    if(!ts) return 'Never';
+    var d = new Date(ts);
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+
+  function setSyncUI(status, text){
+    var pill = document.getElementById('syncPill');
+    var label = document.getElementById('syncText');
+    var nowBtn = document.getElementById('btnSyncNow');
+    var openBtn = document.getElementById('btnSyncOpen');
+    if(pill) pill.setAttribute('data-state', status);
+    if(label) label.textContent = text;
+    if(nowBtn){
+      nowBtn.hidden = !isSyncConfigured();
+      nowBtn.disabled = (status === 'syncing');
+    }
+    if(openBtn) openBtn.textContent = isSyncConfigured() ? 'Sync settings' : 'Cloud sync';
+    updateModalConnectionInfo();
+  }
+
+  function refreshDefaultSyncUI(){
+    if(!isSyncConfigured()){
+      setSyncUI('local', persistent ? 'Saved on this device' : 'Storage blocked');
+    } else if(syncCfg.dirty){
+      setSyncUI('error', 'Unsynced changes');
+    } else if(syncCfg.lastSync){
+      setSyncUI('synced', 'Synced · '+fmtTime(syncCfg.lastSync));
+    } else {
+      setSyncUI('synced', 'Connected');
+    }
+  }
+
   function showStorage(){
     var el = document.getElementById('storage');
-    if(el) el.textContent = persistent ? 'Progress saves automatically on this device.' : 'Warning: this browser blocks saving here, so progress will be lost on close. Open the page from a normal file or website.';
+    if(!el) return;
+    if(!persistent){
+      el.textContent = 'Warning: this browser blocks saving here, so progress will be lost on close. Open the page from a normal file or website.';
+    } else if(isSyncConfigured()){
+      el.textContent = 'Backed up to your private GitHub Gist and cached on this device.';
+    } else {
+      el.textContent = 'Progress saves automatically on this device. Connect Cloud sync to share across laptop & iPhone.';
+    }
   }
-  var state = load();
-  var viewMonth = {}; // habit id -> {y,m}
+
+  function githubHeaders(token, hasBody){
+    var h = {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer '+token,
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if(hasBody) h['Content-Type'] = 'application/json';
+    return h;
+  }
+
+  function friendlyApiError(status, fallback){
+    if(status === 401) return 'Invalid or expired GitHub token.';
+    if(status === 403) return 'Access denied or rate limited. Check that your token has Gists: Read and write.';
+    if(status === 404) return 'Private Gist not found. Double-check the Gist ID or leave it blank to create a new one.';
+    return fallback || ('GitHub request failed (HTTP '+status+').');
+  }
+
+  function ghFetch(path, opts){
+    var url = path.indexOf('https://') === 0 ? path : (API_BASE + path);
+    return fetch(url, opts).then(function(res){
+      if(!res.ok){
+        return res.json().catch(function(){ return null; }).then(function(body){
+          var msg = friendlyApiError(res.status, body && body.message ? body.message : '');
+          var err = new Error(msg);
+          err.status = res.status;
+          throw err;
+        });
+      }
+      return res.json();
+    });
+  }
+
+  function buildGistPayload(st){
+    var n = normalizeState(st);
+    return {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      habits: n.habits,
+      deletedHabits: n.deletedHabits
+    };
+  }
+
+  function fetchGistState(token, gistId){
+    return ghFetch('/gists/'+encodeURIComponent(gistId), {
+      method: 'GET',
+      cache: 'no-store',
+      headers: githubHeaders(token, false)
+    }).then(function(gist){
+      var file = gist && gist.files && gist.files[GIST_FILE];
+      if(!file) throw new Error('Gist does not contain '+GIST_FILE+'.');
+      var getContent = file.truncated && file.raw_url
+        ? fetch(file.raw_url, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('Could not read full Gist file.'); return r.text(); })
+        : Promise.resolve(file.content || '{}');
+      return getContent.then(function(text){
+        var parsed;
+        try { parsed = JSON.parse(text); } catch(e){ throw new Error('Gist file is not valid JSON.'); }
+        if(!parsed || !Array.isArray(parsed.habits)) throw new Error('Gist JSON is missing a habits array.');
+        return { gistUrl: gist.html_url || ('https://gist.github.com/'+gistId), state: normalizeState(parsed) };
+      });
+    });
+  }
+
+  function pushGistState(token, gistId, st){
+    var files = {};
+    files[GIST_FILE] = { content: JSON.stringify(buildGistPayload(st), null, 2) };
+    return ghFetch('/gists/'+encodeURIComponent(gistId), {
+      method: 'PATCH',
+      cache: 'no-store',
+      headers: githubHeaders(token, true),
+      body: JSON.stringify({ files: files })
+    }).then(function(gist){
+      return { gistUrl: gist.html_url || ('https://gist.github.com/'+gistId) };
+    });
+  }
+
+  function findExistingGist(token){
+    return ghFetch('/gists?per_page=100', {
+      method: 'GET',
+      cache: 'no-store',
+      headers: githubHeaders(token, false)
+    }).then(function(list){
+      if(!Array.isArray(list)) return null;
+      for(var i=0; i<list.length; i++){
+        if(list[i] && list[i].files && list[i].files[GIST_FILE]){
+          return list[i];
+        }
+      }
+      return null;
+    });
+  }
+
+  function createPrivateGist(token, st){
+    var files = {};
+    files[GIST_FILE] = { content: JSON.stringify(buildGistPayload(st), null, 2) };
+    return ghFetch('/gists', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: githubHeaders(token, true),
+      body: JSON.stringify({
+        description: 'Life Experimenter habit tracking data',
+        public: false,
+        files: files
+      })
+    });
+  }
+
+  function runSync(reason){
+    if(!isSyncConfigured()) return Promise.resolve();
+    if(syncInFlight){
+      syncAgain = true;
+      return syncInFlight;
+    }
+    setSyncUI('syncing', 'Syncing…');
+    syncInFlight = fetchGistState(syncCfg.token, syncCfg.gistId)
+      .then(function(remote){
+        var merged = mergeStates(state, remote.state);
+        var localChanged = canonicalJson(merged) !== canonicalJson(state);
+        var remoteChanged = canonicalJson(merged) !== canonicalJson(remote.state);
+        if(localChanged){
+          state = merged;
+          saveLocalOnly();
+          render();
+        }
+        syncCfg.gistUrl = remote.gistUrl;
+        if(remoteChanged){
+          return pushGistState(syncCfg.token, syncCfg.gistId, merged).then(function(pushed){
+            syncCfg.gistUrl = pushed.gistUrl;
+          });
+        }
+      })
+      .then(function(){
+        if(!syncAgain && !syncTimer) syncCfg.dirty = false;
+        syncCfg.lastSync = Date.now();
+        lastAutoPull = Date.now();
+        saveSyncCfg();
+        setSyncUI('synced', syncCfg.dirty ? 'Syncing…' : ('Synced · '+fmtTime(syncCfg.lastSync)));
+        showStorage();
+      })
+      .catch(function(err){
+        var msg = (err && err.message) ? err.message : 'Sync failed';
+        setSyncUI('error', 'Sync error');
+        if(reason === 'manual') showToast('Sync failed: '+msg);
+        showStorage();
+      })
+      .then(function(){
+        syncInFlight = null;
+        if(syncAgain){
+          syncAgain = false;
+          return runSync('queued');
+        }
+      });
+    return syncInFlight;
+  }
+
+  function scheduleSync(){
+    if(!isSyncConfigured()) return;
+    syncCfg.dirty = true;
+    saveSyncCfg();
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function(){ syncTimer = null; runSync('auto'); }, 600);
+  }
+
+  function save(){
+    saveLocalOnly();
+    scheduleSync();
+  }
+
+  function saveExport(){
+    var payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      habits: normalizeState(state).habits,
+      deletedHabits: normalizeState(state).deletedHabits
+    };
+    var json = JSON.stringify(payload, null, 2);
+    var blob = new Blob([json], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var t = today();
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'life-experimenter-'+key(t)+'.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast('Exported habit history as JSON');
+  }
+
+  function handleImportFile(file){
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var parsed;
+      try { parsed = JSON.parse(String(reader.result || '')); }
+      catch(e){ alert('Could not read file: invalid JSON.'); return; }
+      if(!parsed || !Array.isArray(parsed.habits)){
+        alert('This JSON file does not look like a Life Experimenter export (missing "habits" list).');
+        return;
+      }
+      var incoming = normalizeState(parsed);
+      var msg = 'Merge '+incoming.habits.length+' habit(s) from "'+file.name+'" into your current data?\n\nExisting habits and check-ins will be kept.';
+      if(!confirm(msg)) return;
+      state = mergeStates(state, incoming);
+      save();
+      render();
+      showToast('Imported '+incoming.habits.length+' habit(s)');
+    };
+    reader.onerror = function(){ alert('Failed to read file.'); };
+    reader.readAsText(file);
+  }
+
+  function setModalMsg(text, kind){
+    var el = document.getElementById('syncMsg');
+    if(!el) return;
+    if(!text){ el.hidden = true; el.textContent = ''; el.className = 'modal-msg'; return; }
+    el.hidden = false;
+    el.textContent = text;
+    el.className = 'modal-msg' + (kind ? ' '+kind : '');
+  }
+
+  function updateModalConnectionInfo(){
+    var connected = isSyncConfigured();
+    var info = document.getElementById('syncConnectedInfo');
+    var steps = document.getElementById('syncSetupSteps');
+    var disc = document.getElementById('btnDisconnect');
+    var link = document.getElementById('connGistLink');
+    var last = document.getElementById('connLastSync');
+    var st = document.getElementById('connStatus');
+    if(info) info.hidden = !connected;
+    if(steps) steps.hidden = connected;
+    if(disc) disc.hidden = !connected;
+    if(connected){
+      if(link){
+        link.href = syncCfg.gistUrl || ('https://gist.github.com/'+syncCfg.gistId);
+        link.textContent = 'View private Gist ('+syncCfg.gistId.slice(0,8)+'…)';
+      }
+      if(last) last.textContent = fmtDateTime(syncCfg.lastSync);
+      if(st) st.textContent = syncCfg.dirty ? 'Unsynced local changes' : 'Connected & synced';
+    }
+  }
+
+  function openSyncModal(){
+    var modal = document.getElementById('syncModal');
+    document.getElementById('syncToken').value = syncCfg.token || '';
+    document.getElementById('syncGistId').value = syncCfg.gistId || '';
+    document.getElementById('syncToken').type = 'password';
+    document.getElementById('btnToggleToken').textContent = 'Show';
+    setModalMsg('', '');
+    updateModalConnectionInfo();
+    modal.hidden = false;
+  }
+
+  function closeSyncModal(){
+    document.getElementById('syncModal').hidden = true;
+  }
+
+  function handleConnect(e){
+    e.preventDefault();
+    var token = document.getElementById('syncToken').value.trim();
+    var gistInput = document.getElementById('syncGistId').value.trim();
+    var gistId = extractGistId(gistInput);
+    var btn = document.getElementById('btnConnect');
+    if(!token){ setModalMsg('Please paste your GitHub Personal Access Token.', 'err'); return; }
+    btn.disabled = true;
+    setModalMsg('Connecting to GitHub…', '');
+
+    var setupPromise;
+    if(gistId){
+      setupPromise = fetchGistState(token, gistId).then(function(remote){
+        return { gistId: gistId, gistUrl: remote.gistUrl, remoteState: remote.state, created: false };
+      });
+    } else {
+      setupPromise = findExistingGist(token).then(function(found){
+        if(found){
+          return fetchGistState(token, found.id).then(function(remote){
+            return { gistId: found.id, gistUrl: remote.gistUrl, remoteState: remote.state, created: false, autoFound: true };
+          });
+        }
+        return createPrivateGist(token, state).then(function(created){
+          return { gistId: created.id, gistUrl: created.html_url || ('https://gist.github.com/'+created.id), remoteState: state, created: true };
+        });
+      });
+    }
+
+    setupPromise
+      .then(function(res){
+        var merged = mergeStates(state, res.remoteState);
+        state = merged;
+        saveLocalOnly();
+        render();
+        syncCfg = {
+          token: token,
+          gistId: res.gistId,
+          gistUrl: res.gistUrl,
+          lastSync: Date.now(),
+          dirty: false
+        };
+        var pushNeeded = !res.created && (canonicalJson(merged) !== canonicalJson(res.remoteState));
+        var finish = pushNeeded
+          ? pushGistState(token, res.gistId, merged).then(function(p){ syncCfg.gistUrl = p.gistUrl; })
+          : Promise.resolve();
+        return finish.then(function(){
+          syncCfg.lastSync = Date.now();
+          saveSyncCfg();
+          document.getElementById('syncGistId').value = syncCfg.gistId;
+          setSyncUI('synced', 'Synced · '+fmtTime(syncCfg.lastSync));
+          showStorage();
+          var okText = res.created
+            ? 'Created a new private Gist and synced your data!'
+            : (res.autoFound ? 'Found your existing private Gist and synced!' : 'Connected and synced!');
+          setModalMsg(okText, 'ok');
+          showToast(okText);
+        });
+      })
+      .catch(function(err){
+        setModalMsg((err && err.message) ? err.message : 'Could not connect to GitHub.', 'err');
+      })
+      .then(function(){
+        btn.disabled = false;
+      });
+  }
 
   var QUOTES = [
     '"We are what we repeatedly do." - Will Durant',
@@ -165,16 +840,28 @@
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
   function addHabit(name){
-    state.habits.push({id:'h'+Date.now()+Math.floor(Math.random()*1000),name:name,done:{}});
+    var now = Date.now();
+    state.habits.push({
+      id: 'h'+now+Math.floor(Math.random()*1000),
+      name: name,
+      done: {},
+      createdAt: now,
+      nameUpdatedAt: now
+    });
     save(); render();
   }
   function toggle(h,k){
-    if(h.done[k]) delete h.done[k]; else h.done[k]=1;
+    var now = Date.now();
+    if(!h.updatedAt) h.updatedAt = {};
+    if(h.done[k]) delete h.done[k]; else h.done[k] = 1;
+    h.updatedAt[k] = now;
     save(); render();
   }
   function removeHabit(id){
     var h = state.habits.filter(function(x){return x.id===id})[0];
     if(h && confirm('Delete "'+h.name+'" and its history?')){
+      if(!state.deletedHabits) state.deletedHabits = {};
+      state.deletedHabits[id] = Date.now();
       state.habits = state.habits.filter(function(x){return x.id!==id});
       save(); render();
     }
@@ -299,8 +986,66 @@
     addHabit(v); inp.value='';
   });
 
+  // Sync & backup UI wiring
+  document.getElementById('btnSyncOpen').addEventListener('click', openSyncModal);
+  document.getElementById('btnSyncClose').addEventListener('click', closeSyncModal);
+  document.getElementById('btnSyncCancel').addEventListener('click', closeSyncModal);
+  document.getElementById('btnSyncNow').addEventListener('click', function(){ runSync('manual'); });
+  document.getElementById('btnExport').addEventListener('click', saveExport);
+  document.getElementById('btnImport').addEventListener('click', function(){
+    document.getElementById('importFile').value = '';
+    document.getElementById('importFile').click();
+  });
+  document.getElementById('importFile').addEventListener('change', function(e){
+    if(e.target.files && e.target.files[0]) handleImportFile(e.target.files[0]);
+  });
+  document.getElementById('syncForm').addEventListener('submit', handleConnect);
+  document.getElementById('btnToggleToken').addEventListener('click', function(){
+    var inp = document.getElementById('syncToken');
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    this.textContent = show ? 'Hide' : 'Show';
+  });
+  document.getElementById('btnDisconnect').addEventListener('click', function(){
+    if(!confirm('Disconnect Cloud sync on this device?\n\nYour local habit data and your private GitHub Gist will both be kept.')) return;
+    clearTimeout(syncTimer); syncTimer = null;
+    syncCfg = { token: '', gistId: '', gistUrl: '', lastSync: 0, dirty: false };
+    saveSyncCfg();
+    document.getElementById('syncToken').value = '';
+    document.getElementById('syncGistId').value = '';
+    setModalMsg('Disconnected. Your local data is still saved on this device.', '');
+    refreshDefaultSyncUI();
+    showStorage();
+  });
+  document.getElementById('syncModal').addEventListener('click', function(e){
+    if(e.target === this) closeSyncModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !document.getElementById('syncModal').hidden) closeSyncModal();
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){
+      if(syncCfg.dirty && isSyncConfigured()){
+        clearTimeout(syncTimer); syncTimer = null;
+        runSync('auto');
+      }
+    } else if(isSyncConfigured() && Date.now() - lastAutoPull > 15000){
+      runSync('auto');
+    }
+  });
+  window.addEventListener('focus', function(){
+    if(isSyncConfigured() && Date.now() - lastAutoPull > 15000){
+      runSync('auto');
+    }
+  });
+  window.addEventListener('online', function(){
+    if(isSyncConfigured()) runSync('auto');
+  });
+
   showStorage();
+  refreshDefaultSyncUI();
   render();
+  if(isSyncConfigured()) runSync('auto');
 })();
 </script>
 </body>
